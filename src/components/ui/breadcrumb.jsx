@@ -31,7 +31,7 @@ function BreadcrumbItem({ className, ...props }) {
   );
 }
 
-function BreadcrumbLink({ asChild = false, className, ...props }) {
+function BreadcrumbLink({ asChild, className, ...props }) {
   const Comp = asChild ? Slot : "a";
 
   return (

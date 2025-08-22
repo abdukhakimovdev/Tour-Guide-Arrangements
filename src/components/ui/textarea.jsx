@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "./utils";
 
-function Textarea({ className, ...props }) {
+export function Textarea({ className, ...props }) {
   return (
     <textarea
       data-slot="textarea"
@@ -13,5 +13,3 @@ function Textarea({ className, ...props }) {
     />
   );
 }
-
-export { Textarea };

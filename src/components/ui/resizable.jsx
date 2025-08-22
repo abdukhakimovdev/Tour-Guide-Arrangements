@@ -19,7 +19,7 @@ function ResizablePanelGroup({ className, ...props }) {
   );
 }
 
-function ResizablePanel({ ...props }) {
+function ResizablePanel(props) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
 }
 

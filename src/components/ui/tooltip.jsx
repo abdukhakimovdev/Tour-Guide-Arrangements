@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import * as TooltipPrimitive from "@radix-ui/react-tooltip@1.1.8";
-
+import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { cn } from "./utils";
 
-function TooltipProvider({ delayDuration = 0, ...props }) {
+export function TooltipProvider({ delayDuration = 0, ...props }) {
   return (
     <TooltipPrimitive.Provider
       data-slot="tooltip-provider"
@@ -15,7 +14,7 @@ function TooltipProvider({ delayDuration = 0, ...props }) {
   );
 }
 
-function Tooltip({ ...props }) {
+export function Tooltip({ ...props }) {
   return (
     <TooltipProvider>
       <TooltipPrimitive.Root data-slot="tooltip" {...props} />
@@ -23,11 +22,11 @@ function Tooltip({ ...props }) {
   );
 }
 
-function TooltipTrigger({ ...props }) {
+export function TooltipTrigger({ ...props }) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
-function TooltipContent({ className, sideOffset = 0, children, ...props }) {
+export function TooltipContent({ className, sideOffset = 0, children, ...props }) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
@@ -45,5 +44,3 @@ function TooltipContent({ className, sideOffset = 0, children, ...props }) {
     </TooltipPrimitive.Portal>
   );
 }
-
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };

@@ -1,9 +1,14 @@
 "use client";
 
 import * as React from "react";
-import * as LabelPrimitive from "@radix-ui/react-label";
-import { Slot } from "@radix-ui/react-slot";
-import { Controller, FormProvider, useFormContext, useFormState } from "react-hook-form";
+import * as LabelPrimitive from "@radix-ui/react-label@2.1.2";
+import { Slot } from "@radix-ui/react-slot@1.1.2";
+import {
+  Controller,
+  FormProvider,
+  useFormContext,
+  useFormState,
+} from "react-hook-form@7.55.0";
 
 import { cn } from "./utils";
 import { Label } from "./label";
@@ -12,13 +17,13 @@ const Form = FormProvider;
 
 const FormFieldContext = React.createContext({});
 
-function FormField(props) {
+const FormField = (props) => {
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
       <Controller {...props} />
     </FormFieldContext.Provider>
   );
-}
+};
 
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
@@ -50,7 +55,11 @@ function FormItem({ className, ...props }) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <div data-slot="form-item" className={cn("grid gap-2", className)} {...props} />
+      <div
+        data-slot="form-item"
+        className={cn("grid gap-2", className)}
+        {...props}
+      />
     </FormItemContext.Provider>
   );
 }
@@ -69,14 +78,19 @@ function FormLabel({ className, ...props }) {
   );
 }
 
-function FormControl(props) {
-  const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
+function FormControl({ ...props }) {
+  const { error, formItemId, formDescriptionId, formMessageId } =
+    useFormField();
 
   return (
     <Slot
       data-slot="form-control"
       id={formItemId}
-      aria-describedby={!error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`}
+      aria-describedby={
+        !error
+          ? `${formDescriptionId}`
+          : `${formDescriptionId} ${formMessageId}`
+      }
       aria-invalid={!!error}
       {...props}
     />
@@ -100,7 +114,9 @@ function FormMessage({ className, ...props }) {
   const { error, formMessageId } = useFormField();
   const body = error ? String(error?.message ?? "") : props.children;
 
-  if (!body) return null;
+  if (!body) {
+    return null;
+  }
 
   return (
     <p

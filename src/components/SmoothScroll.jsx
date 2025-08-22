@@ -6,14 +6,14 @@ export function SmoothScroll({ children }) {
     let lastScrollY = 0;
     let scrollVelocity = 0;
 
-    // Calculate scroll velocity for enhanced effects
+    // Scroll tezligini hisoblash
     const updateScrollVelocity = () => {
       const currentScrollY = window.pageYOffset;
       scrollVelocity = (currentScrollY - lastScrollY) * 0.1;
       lastScrollY = currentScrollY;
     };
 
-    // Enhanced scroll-triggered elements with cinematic effects
+    // Scroll elementlarini yangilash
     const updateScrollElements = () => {
       if (ticking) return;
 
@@ -21,25 +21,23 @@ export function SmoothScroll({ children }) {
         const scrollY = window.pageYOffset;
         const viewportHeight = window.innerHeight;
 
-        // Update scroll velocity
+        // Tezlikni yangilash
         updateScrollVelocity();
 
-        // Enhanced parallax with multiple speeds - NO SCROLL INTERFERENCE
+        // Parallax effekt
         const parallaxElements = document.querySelectorAll('[data-scroll-parallax]');
         parallaxElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
           const speed = parseFloat(element.getAttribute('data-scroll-parallax') || '0');
 
-          // Only apply parallax when element is in viewport area
           if (rect.bottom >= -200 && rect.top <= viewportHeight + 200) {
             const yPos = rect.top;
             const parallaxOffset = yPos * speed;
-
             element.style.transform = `translate3d(0, ${parallaxOffset.toFixed(2)}px, 0)`;
           }
         });
 
-        // Scroll reveal with intersection-like behavior
+        // Scroll reveal
         const revealElements = document.querySelectorAll('[data-scroll-reveal]:not(.revealed)');
         revealElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
@@ -50,7 +48,7 @@ export function SmoothScroll({ children }) {
           }
         });
 
-        // Enhanced fade elements
+        // Fade effekt
         const fadeElements = document.querySelectorAll('[data-scroll-fade]');
         fadeElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
@@ -58,13 +56,13 @@ export function SmoothScroll({ children }) {
           const distanceFromCenter = Math.abs(elementCenter - viewportHeight / 2);
           const maxDistance = viewportHeight;
 
-          let opacity = 1 - distanceFromCenter / maxDistance;
+          let opacity = 1 - (distanceFromCenter / maxDistance);
           opacity = Math.max(0, Math.min(1, opacity));
 
           element.style.opacity = opacity.toFixed(3);
         });
 
-        // Scale elements for depth - only when in viewport
+        // Scale effekt
         const scaleElements = document.querySelectorAll('[data-scroll-scale]');
         scaleElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
@@ -81,7 +79,7 @@ export function SmoothScroll({ children }) {
           }
         });
 
-        // Rotate elements based on scroll velocity - subtle effect
+        // Rotate effekt
         const rotateElements = document.querySelectorAll('[data-scroll-rotate]');
         rotateElements.forEach((element) => {
           const maxRotation = parseFloat(element.getAttribute('data-scroll-rotate') || '0');
@@ -97,12 +95,12 @@ export function SmoothScroll({ children }) {
       ticking = true;
     };
 
-    // Use passive scroll listener - no interference with natural scrolling
+    // Scroll listener
     const handleScroll = () => {
       updateScrollElements();
     };
 
-    // Intersection Observer for better performance on reveal elements
+    // Intersection Observer
     const observerOptions = {
       root: null,
       rootMargin: '20% 0px',
@@ -117,17 +115,13 @@ export function SmoothScroll({ children }) {
       });
     }, observerOptions);
 
-    // Initialize observers for existing elements
     const initializeElements = () => {
-      // Observe reveal elements
       const revealElements = document.querySelectorAll('[data-scroll-reveal]:not(.revealed)');
       revealElements.forEach((el) => revealObserver.observe(el));
-
-      // Initial scroll effects
       updateScrollElements();
     };
 
-    // Throttled resize handler
+    // Resize handler
     let resizeTimeout;
     const handleResize = () => {
       clearTimeout(resizeTimeout);
@@ -136,14 +130,12 @@ export function SmoothScroll({ children }) {
       }, 150);
     };
 
-    // Add event listeners - all passive for performance
+    // Event listeners
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
-    // Initialize
-    setTimeout(initializeElements, 100); // Small delay to ensure DOM is ready
+    setTimeout(initializeElements, 100);
 
-    // Cleanup
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);

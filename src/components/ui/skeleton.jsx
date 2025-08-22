@@ -1,3 +1,4 @@
+import React from "react";
 import { cn } from "./utils";
 
 function Skeleton({ className, ...props }) {
@@ -10,4 +11,4 @@ function Skeleton({ className, ...props }) {
   );
 }
 
-export { Skeleton };
+export default Skeleton;

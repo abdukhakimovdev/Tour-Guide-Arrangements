@@ -1,16 +1,18 @@
-import React from 'react';
-import { SmoothScroll } from './components/SmoothScroll';
-import { ScrollReveal } from './components/ScrollReveal';
-import { AirportTransfers } from './components/AirportTransfers';
-import { Footer } from './components/Footer';
+// App.jsx
+
+import React from "react";
+import { SmoothScroll } from "./components/SmoothScroll";
+import { ScrollReveal } from "./components/ScrollReveal";
+import { MtFujiEscape } from "./components/MtFujiEscape";
+import { Footer } from "./components/Footer";
 
 export default function App() {
   return (
     <SmoothScroll>
       <ScrollReveal>
         <div className="relative">
-          {/* Airport & Private Transfers Subpage - Third of 7 Concierge Service Pages */}
-          <AirportTransfers />
+          {/* Mt. Fuji Escape - Individual Tour Page */}
+          <MtFujiEscape />
 
           {/* Footer */}
           <Footer />
