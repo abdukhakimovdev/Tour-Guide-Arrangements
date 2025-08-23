@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group";
-
+import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group@1.1.2";
 import { cn } from "./utils";
 import { toggleVariants } from "./toggle";
 
@@ -11,13 +10,7 @@ const ToggleGroupContext = React.createContext({
   variant: "default",
 });
 
-function ToggleGroup({
-  className,
-  variant,
-  size,
-  children,
-  ...props
-}) {
+function ToggleGroup({ className, variant, size, children, ...props }) {
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
@@ -36,13 +29,7 @@ function ToggleGroup({
   );
 }
 
-function ToggleGroupItem({
-  className,
-  children,
-  variant,
-  size,
-  ...props
-}) {
+function ToggleGroupItem({ className, children, variant, size, ...props }) {
   const context = React.useContext(ToggleGroupContext);
 
   return (

@@ -1,6 +1,9 @@
-import React from "react";
+"use client";
+
+import * as React from "react";
 import * as MenubarPrimitive from "@radix-ui/react-menubar";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
+
 import { cn } from "./utils";
 
 function Menubar({ className, ...props }) {
@@ -29,9 +32,7 @@ function MenubarPortal(props) {
 }
 
 function MenubarRadioGroup(props) {
-  return (
-    <MenubarPrimitive.RadioGroup data-slot="menubar-radio-group" {...props} />
-  );
+  return <MenubarPrimitive.RadioGroup data-slot="menubar-radio-group" {...props} />;
 }
 
 function MenubarTrigger({ className, ...props }) {
@@ -47,13 +48,7 @@ function MenubarTrigger({ className, ...props }) {
   );
 }
 
-function MenubarContent({
-  className,
-  align = "start",
-  alignOffset = -4,
-  sideOffset = 8,
-  ...props
-}) {
+function MenubarContent({ className, align = "start", alignOffset = -4, sideOffset = 8, ...props }) {
   return (
     <MenubarPortal>
       <MenubarPrimitive.Content
@@ -208,5 +203,5 @@ export {
   MenubarRadioItem,
   MenubarSub,
   MenubarSubTrigger,
-  MenubarSubContent,
+  MenubarSubContent
 };

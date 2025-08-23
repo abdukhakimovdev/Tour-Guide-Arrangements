@@ -1,7 +1,6 @@
-import React from 'react';
 import { SmoothScroll } from './components/SmoothScroll';
 import { ScrollReveal } from './components/ScrollReveal';
-import {SignatureMultiDayTours} from './components/SignatureMultiDayTours';
+import { KamakuraHeritageTrip } from './components/KamakuraHeritageTrip';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -9,9 +8,9 @@ export default function App() {
     <SmoothScroll>
       <ScrollReveal>
         <div className="relative">
-          {/* Signature Multi-Day Tours Page */}
-          <SignatureMultiDayTours />
-
+          {/* Kamakura Heritage Trip - Individual Tour Page */}
+          <KamakuraHeritageTrip />
+          
           {/* Footer */}
           <Footer />
         </div>

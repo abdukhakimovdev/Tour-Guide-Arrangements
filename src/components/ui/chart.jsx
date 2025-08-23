@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import * as RechartsPrimitive from "recharts";
+import * as RechartsPrimitive from "recharts@2.15.2";
 
 import { cn } from "./utils";
 
@@ -12,9 +12,11 @@ const ChartContext = React.createContext(null);
 
 function useChart() {
   const context = React.useContext(ChartContext);
+
   if (!context) {
     throw new Error("useChart must be used within a <ChartContainer />");
   }
+
   return context;
 }
 
@@ -42,7 +44,7 @@ function ChartContainer({ id, className, children, config, ...props }) {
   );
 }
 
-const ChartStyle = ({ id, config }) => {
+function ChartStyle({ id, config }) {
   const colorConfig = Object.entries(config).filter(
     ([, cfg]) => cfg.theme || cfg.color
   );
@@ -59,7 +61,8 @@ ${prefix} [data-chart=${id}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
-      itemConfig.theme?.[theme] || itemConfig.color;
+      itemConfig.theme?.[theme] ||
+      itemConfig.color;
     return color ? `  --color-${key}: ${color};` : null;
   })
   .join("\n")}
@@ -70,7 +73,7 @@ ${colorConfig
       }}
     />
   );
-};
+}
 
 const ChartTooltip = RechartsPrimitive.Tooltip;
 
@@ -97,7 +100,6 @@ function ChartTooltipContent({
     const [item] = payload;
     const key = `${labelKey || item?.dataKey || item?.name || "value"}`;
     const itemConfig = getPayloadConfigFromPayload(config, item, key);
-
     const value =
       !labelKey && typeof label === "string"
         ? config[label]?.label || label
@@ -156,8 +158,7 @@ function ChartTooltipContent({
                           {
                             "h-2.5 w-2.5": indicator === "dot",
                             "w-1": indicator === "line",
-                            "w-0 border-[1.5px] border-dashed bg-transparent":
-                              indicator === "dashed",
+                            "w-0 border-[1.5px] border-dashed bg-transparent": indicator === "dashed",
                             "my-0.5": nestLabel && indicator === "dashed",
                           }
                         )}
@@ -198,13 +199,7 @@ function ChartTooltipContent({
 
 const ChartLegend = RechartsPrimitive.Legend;
 
-function ChartLegendContent({
-  className,
-  hideIcon = false,
-  payload,
-  verticalAlign = "bottom",
-  nameKey,
-}) {
+function ChartLegendContent({ className, hideIcon = false, payload, verticalAlign = "bottom", nameKey }) {
   const { config } = useChart();
 
   if (!payload?.length) return null;
@@ -224,7 +219,9 @@ function ChartLegendContent({
         return (
           <div
             key={item.value}
-            className="[&>svg]:text-muted-foreground flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3"
+            className={cn(
+              "[&>svg]:text-muted-foreground flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3"
+            )}
           >
             {itemConfig?.icon && !hideIcon ? (
               <itemConfig.icon />
@@ -242,14 +239,11 @@ function ChartLegendContent({
   );
 }
 
-// Helper
+// Helper to extract item config from a payload.
 function getPayloadConfigFromPayload(config, payload, key) {
-  if (typeof payload !== "object" || payload === null) return undefined;
+  if (!payload || typeof payload !== "object") return undefined;
 
-  const payloadPayload =
-    payload.payload && typeof payload.payload === "object"
-      ? payload.payload
-      : undefined;
+  const payloadPayload = payload.payload && typeof payload.payload === "object" ? payload.payload : undefined;
 
   let configLabelKey = key;
 

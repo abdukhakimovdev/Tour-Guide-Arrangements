@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
 import { cva } from "class-variance-authority";
 import { ChevronDownIcon } from "lucide-react";
@@ -9,7 +9,7 @@ function NavigationMenu({ className, children, viewport = true, ...props }) {
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
-      data-viewport={viewport ? "true" : "false"}
+      data-viewport={viewport}
       className={cn(
         "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
         className
@@ -81,9 +81,7 @@ function NavigationMenuContent({ className, ...props }) {
 
 function NavigationMenuViewport({ className, ...props }) {
   return (
-    <div
-      className={cn("absolute top-full left-0 isolate z-50 flex justify-center")}
-    >
+    <div className={cn("absolute top-full left-0 isolate z-50 flex justify-center")}>
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
@@ -133,5 +131,5 @@ export {
   NavigationMenuLink,
   NavigationMenuIndicator,
   NavigationMenuViewport,
-  navigationMenuTriggerStyle,
+  navigationMenuTriggerStyle
 };

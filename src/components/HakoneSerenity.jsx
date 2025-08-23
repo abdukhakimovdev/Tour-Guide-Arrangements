@@ -9,16 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { useState, useEffect } from 'react';
-import sClassImage from 'figma:asset/f77a1955b16c68feb7cfeaa3e2cd043382d997c2.png';
-import vClassImage from 'figma:asset/1abec3c99661c35bd51190c4ecccb5e06be8eaf9.png';
-import alphardImage from 'figma:asset/10f096718853d26c3e0b44de94b9b54501853194.png';
-import hiaceImage from 'figma:asset/d28d3e789c7a5e943af014e9dfb7bd39c9bd8ab6.png';
-import hakoneCheckpointImage from 'figma:asset/00202f769d275aca382a311bfad2444cafe827e1.png';
-import hakoneShrineImage from 'figma:asset/5d5e0816d45839801de54e65cd5feea1d256ff00.png';
-import gotembaOutletsImage from 'figma:asset/69bb16328ec2d6bddc312340099441c76e66584e.png';
-import hakoneRopewayImage from 'figma:asset/a6e678013da8bfe1da83ab4762459dac08277215.png';
-import hakoneOnsenImage from 'figma:asset/1393f976217d8280df3e3d21270fb7cf2668309f.png';
-import hakoneOpenAirImage from 'figma:asset/7352287d54eb3eb9bceb0f3c7b678f7d6cc8dd25.png';
 
 export function HakoneSerenity() {
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
@@ -207,12 +197,12 @@ export function HakoneSerenity() {
     'Licensed guide (available on request)',
     'Gratuities (optional but appreciated)'
   ];
+const handleVehicleSelect = (vehicleId) => {
+  setSelectedVehicle(vehicleId);
+  setShowBookingModal(true);
+  setBookingStep(1);
+};
 
-  const handleVehicleSelect = (vehicleId) => {
-    setSelectedVehicle(vehicleId);
-    setShowBookingModal(true);
-    setBookingStep(1);
-  };
 
   const handleVehicleChange = () => {
     setSelectedVehicle(null);
@@ -239,14 +229,14 @@ export function HakoneSerenity() {
   };
 
   const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (bookingStep < 3) {
-      handleNextStep();
-    } else {
-      // Bu yerda final submission (masalan, Stripe integratsiyasi) bo‘lishi mumkin
-      console.log("Form submitted:", formData);
-    }
-  };
+  e.preventDefault();
+  if (bookingStep < 3) {
+    handleNextStep();
+  } else {
+    // Handle final submission - would integrate with Stripe
+    console.log('Form submitted:', formData);
+  }
+};
 
 
   const scrollToVehicles = () => {
@@ -254,8 +244,9 @@ export function HakoneSerenity() {
   };
 
   const toggleItinerary = (index) => {
-    setExpandedItinerary(expandedItinerary === index ? null : index);
-  };
+  setExpandedItinerary(expandedItinerary === index ? null : index);
+};
+
 
   const selectedVehicleData = vehicles.find(v => v.id === selectedVehicle);
 

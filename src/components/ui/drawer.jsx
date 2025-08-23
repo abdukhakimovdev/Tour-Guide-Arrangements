@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Drawer as DrawerPrimitive } from "vaul";
+import { Drawer as DrawerPrimitive } from "vaul@1.1.2";
 import { cn } from "./utils";
 
 function Drawer(props) {
@@ -98,11 +98,11 @@ function DrawerDescription({ className, ...props }) {
 
 export {
   Drawer,
+  DrawerTrigger,
   DrawerPortal,
   DrawerOverlay,
-  DrawerTrigger,
-  DrawerClose,
   DrawerContent,
+  DrawerClose,
   DrawerHeader,
   DrawerFooter,
   DrawerTitle,

@@ -1,6 +1,6 @@
 "use client";
 
-import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+import * as CollapsiblePrimitive from "@radix-ui/react-collapsible@1.1.3";
 
 function Collapsible({ ...props }) {
   return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;
@@ -8,7 +8,7 @@ function Collapsible({ ...props }) {
 
 function CollapsibleTrigger({ ...props }) {
   return (
-    <CollapsiblePrimitive.Trigger
+    <CollapsiblePrimitive.CollapsibleTrigger
       data-slot="collapsible-trigger"
       {...props}
     />
@@ -17,7 +17,7 @@ function CollapsibleTrigger({ ...props }) {
 
 function CollapsibleContent({ ...props }) {
   return (
-    <CollapsiblePrimitive.Content
+    <CollapsiblePrimitive.CollapsibleContent
       data-slot="collapsible-content"
       {...props}
     />

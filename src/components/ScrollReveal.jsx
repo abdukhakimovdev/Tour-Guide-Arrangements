@@ -1,9 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function ScrollReveal({ children }) {
   const observerRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false); // useState import qilindi
-  const elementRef = useRef(null);
 
   useEffect(() => {
     // Create intersection observer for scroll reveal animations
@@ -19,7 +17,7 @@ export function ScrollReveal({ children }) {
       },
       {
         threshold: 0.1,
-        rootMargin: '50px 0px -50px 0px',
+        rootMargin: '50px 0px -50px 0px'
       }
     );
 

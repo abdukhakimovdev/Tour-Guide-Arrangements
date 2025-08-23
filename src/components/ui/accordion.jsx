@@ -6,7 +6,7 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function Accordion(props) {
+function Accordion({ ...props }) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 

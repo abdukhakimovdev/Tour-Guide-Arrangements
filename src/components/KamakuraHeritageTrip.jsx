@@ -9,19 +9,19 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { useState, useEffect } from 'react';
-import sClassImage from 'figma:asset/f77a1955b16c68feb7cfeaa3e2cd043382d997c2.png';
-import vClassImage from 'figma:asset/1abec3c99661c35bd51190c4ecccb5e06be8eaf9.png';
-import alphardImage from 'figma:asset/10f096718853d26c3e0b44de94b9b54501853194.png';
-import hiaceImage from 'figma:asset/d28d3e789c7a5e943af014e9dfb7bd39c9bd8ab6.png';
-import greatBuddhaImage from 'figma:asset/db0592e35af53603e6c12f5aaf3d17f9f8a49053.png';
-import kenchojiTempleImage from 'figma:asset/c9bf001f6d0ca3689917e438dcd6fc9c986b0ddf.png';
-import haseDeraTempleImage from 'figma:asset/7c6b3bc1678d74047125f6ec8c18711d5f603e08.png';
+import sClassImage from '../assets/car1.png';
+import vClassImage from '../assets/car2.png';
+import alphardImage from '../assets/car3.png';
+import hiaceImage from '../assets/car4.png';
+import greatBuddhaImage from '../assets/image.png';
+import kenchojiTempleImage from '../assets/card4.png';
+import haseDeraTempleImage from '../assets/card5.png';
 
 export function KamakuraHeritageTrip() {
-  const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
+  const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
   const [bookingStep, setBookingStep] = useState(1);
-  const [expandedItinerary, setExpandedItinerary] = useState<number | null>(null);
+  const [expandedItinerary, setExpandedItinerary] = useState(null);
   const [estimatedPrice, setEstimatedPrice] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [formData, setFormData] = useState({
@@ -55,6 +55,7 @@ export function KamakuraHeritageTrip() {
       setEstimatedPrice(Math.round(basePrice * guestMultiplier));
     }
   }, [selectedVehicle, formData.guestCount]);
+
 
   const itineraryHighlights = [
     {
@@ -197,10 +198,10 @@ export function KamakuraHeritageTrip() {
   ];
 
   const handleVehicleSelect = (vehicleId) => {
-    setSelectedVehicle(vehicleId);
-    setShowBookingModal(true);
-    setBookingStep(1);
-  };
+  setSelectedVehicle(vehicleId);
+  setShowBookingModal(true);
+  setBookingStep(1);
+};
 
   const handleVehicleChange = () => {
     setSelectedVehicle(null);
@@ -226,24 +227,26 @@ export function KamakuraHeritageTrip() {
     setBookingStep(bookingStep - 1);
   };
 
-  
   const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (bookingStep < 3) {
-      handleNextStep();
-    } else {
-      // Bu yerda final submission bo‘ladi (masalan, Stripe integratsiyasi)
-      console.log("Form submitted:", formData);
-    }
-  };
+  e.preventDefault();
+  if (bookingStep < 3) {
+    handleNextStep();
+  } else {
+    // Handle final submission - would integrate with Stripe
+    console.log('Form submitted:', formData);
+  }
+};
+
 
   const scrollToVehicles = () => {
     document.getElementById('vehicle-selection')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const toggleItinerary = (index) => {
-    setExpandedItinerary(expandedItinerary === index ? null : index);
-  };
+  setExpandedItinerary(expandedItinerary === index ? null : index);
+};
+
+
   const selectedVehicleData = vehicles.find(v => v.id === selectedVehicle);
 
   return (

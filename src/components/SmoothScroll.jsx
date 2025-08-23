@@ -24,7 +24,7 @@ export function SmoothScroll({ children }) {
         // Update scroll velocity
         updateScrollVelocity();
         
-        // Enhanced parallax with multiple speeds - NO SCROLL INTERFERENCE
+        // Enhanced parallax with multiple speeds
         const parallaxElements = document.querySelectorAll('[data-scroll-parallax]');
         parallaxElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
@@ -37,18 +37,17 @@ export function SmoothScroll({ children }) {
           }
         });
 
-        // Scroll reveal with intersection-like behavior
+        // Scroll reveal
         const revealElements = document.querySelectorAll('[data-scroll-reveal]:not(.revealed)');
         revealElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
           const threshold = viewportHeight * 0.8;
-          
           if (rect.top < threshold && rect.bottom > 0) {
             element.classList.add('revealed');
           }
         });
 
-        // Enhanced fade elements
+        // Fade elements
         const fadeElements = document.querySelectorAll('[data-scroll-fade]');
         fadeElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
@@ -58,23 +57,19 @@ export function SmoothScroll({ children }) {
           
           let opacity = 1 - (distanceFromCenter / maxDistance);
           opacity = Math.max(0, Math.min(1, opacity));
-          
           element.style.opacity = opacity.toFixed(3);
         });
 
-        // Scale elements for depth
+        // Scale elements
         const scaleElements = document.querySelectorAll('[data-scroll-scale]');
         scaleElements.forEach((element) => {
           const rect = element.getBoundingClientRect();
-          
           if (rect.bottom >= 0 && rect.top <= viewportHeight) {
             const elementCenter = rect.top + rect.height / 2;
             const distanceFromCenter = Math.abs(elementCenter - viewportHeight / 2);
             const maxDistance = viewportHeight / 2;
-            
             const scale = 1 - (distanceFromCenter / maxDistance) * 0.02;
             const clampedScale = Math.max(0.98, Math.min(1, scale));
-            
             element.style.transform = `scale(${clampedScale.toFixed(3)})`;
           }
         });
@@ -85,7 +80,6 @@ export function SmoothScroll({ children }) {
           const maxRotation = parseFloat(element.getAttribute('data-scroll-rotate') || '0');
           const rotation = scrollVelocity * maxRotation * 0.02;
           const clampedRotation = Math.max(-maxRotation, Math.min(maxRotation, rotation));
-          
           element.style.transform = `rotate(${clampedRotation.toFixed(2)}deg)`;
         });
         
@@ -95,10 +89,12 @@ export function SmoothScroll({ children }) {
       ticking = true;
     };
 
+    // Scroll handler
     const handleScroll = () => {
       updateScrollElements();
     };
 
+    // Intersection Observer for reveal elements
     const observerOptions = {
       root: null,
       rootMargin: '20% 0px',

@@ -1,9 +1,9 @@
 import { Car, MapPin, Plane, Calendar, CheckCircle, Star, Award, Clock, ArrowRight, Users, Compass } from 'lucide-react';
 import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import airportTransferImage from '../assets/image.png';
-import luxuryChauffeurHeroImage from '../assets/image.png';
-import privateChauffeurImage from '../assets/image.png';
+import airportTransferImage from 'figma:asset/fbaefe2825955d470e77f68a4dd84d68d962599b.png';
+import luxuryChauffeurHeroImage from 'figma:asset/ea905dca512369d220aa435547b190500ef27c06.png';
+import privateChauffeurImage from 'figma:asset/eb71a45bb9f3d08ace63ec47b966c8b0f5dcbed1.png';
 
 export function Services() {
   const coreServices = [
@@ -43,10 +43,10 @@ export function Services() {
     experience: "18+"
   };
 
-  const ContactScroll = () => {
   const handleServiceInquiry = (serviceTitle) => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+};
+
 
   const scrollToServices = () => {
     document.getElementById('core-services')?.scrollIntoView({ behavior: 'smooth' });
@@ -334,5 +334,4 @@ export function Services() {
       </section>
     </div>
   );
-}
 }

@@ -224,6 +224,7 @@ export function TokyoCityHighlights() {
   setBookingStep(1);
 };
 
+
   const handleVehicleChange = () => {
     setSelectedVehicle(null);
     setShowBookingModal(false);
@@ -257,6 +258,7 @@ export function TokyoCityHighlights() {
     console.log('Form submitted:', formData);
   }
 };
+
 
   const scrollToVehicles = () => {
     document.getElementById('vehicle-selection')?.scrollIntoView({ behavior: 'smooth' });

@@ -1,21 +1,15 @@
 "use client";
 
 import * as React from "react";
-import * as LabelPrimitive from "@radix-ui/react-label";
-import { Slot } from "@radix-ui/react-slot";
-import {
-  Controller,
-  FormProvider,
-  useFormContext,
-  useFormState,
-} from "react-hook-form";
+import * as LabelPrimitive from "@radix-ui/react-label@2.1.2";
+import { Slot } from "@radix-ui/react-slot@1.1.2";
+import { Controller, FormProvider, useFormContext, useFormState } from "react-hook-form@7.55.0";
 
 import { cn } from "./utils";
 import { Label } from "./label";
 
 const Form = FormProvider;
 
-// FormField context
 const FormFieldContext = React.createContext({});
 
 const FormField = (props) => {
@@ -49,7 +43,6 @@ const useFormField = () => {
   };
 };
 
-// FormItem context
 const FormItemContext = React.createContext({});
 
 function FormItem({ className, ...props }) {
@@ -80,19 +73,14 @@ function FormLabel({ className, ...props }) {
   );
 }
 
-function FormControl(props) {
-  const { error, formItemId, formDescriptionId, formMessageId } =
-    useFormField();
+function FormControl({ ...props }) {
+  const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
 
   return (
     <Slot
       data-slot="form-control"
       id={formItemId}
-      aria-describedby={
-        !error
-          ? `${formDescriptionId}`
-          : `${formDescriptionId} ${formMessageId}`
-      }
+      aria-describedby={!error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`}
       aria-invalid={!!error}
       {...props}
     />

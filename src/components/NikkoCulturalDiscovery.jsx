@@ -197,11 +197,11 @@ export function NikkoCulturalDiscovery() {
     'Gratuities (optional but appreciated)'
   ];
 
-   const handleVehicleSelect = (vehicleId) => {
-    setSelectedVehicle(vehicleId);
-    setShowBookingModal(true);
-    setBookingStep(1);
-  };
+const handleVehicleSelect = (vehicleId) => {
+  setSelectedVehicle(vehicleId);
+  setShowBookingModal(true);
+  setBookingStep(1);
+};
 
   const handleVehicleChange = () => {
     setSelectedVehicle(null);
@@ -227,23 +227,24 @@ export function NikkoCulturalDiscovery() {
     setBookingStep(bookingStep - 1);
   };
 
-   const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (bookingStep < 3) {
-      handleNextStep();
-    } else {
-      // Bu yerda final submission bo‘ladi (masalan, Stripe integratsiyasi)
-      console.log("Form submitted:", formData);
-    }
-  };
+  const handleFormSubmit = (e) => {
+  e.preventDefault();
+  if (bookingStep < 3) {
+    handleNextStep();
+  } else {
+    // Handle final submission - would integrate with Stripe
+    console.log('Form submitted:', formData);
+  }
+};
+
 
   const scrollToVehicles = () => {
     document.getElementById('vehicle-selection')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const toggleItinerary = (index) => {
-    setExpandedItinerary(expandedItinerary === index ? null : index);
-  };
+  setExpandedItinerary(expandedItinerary === index ? null : index);
+};
 
   const selectedVehicleData = vehicles.find(v => v.id === selectedVehicle);
 

@@ -91,8 +91,9 @@ export function Concierge() {
   };
 
   const handleServiceDiscover = (serviceTitle) => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
+  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+};
+
 
   const scrollToServices = () => {
     document.getElementById('concierge-services')?.scrollIntoView({ behavior: 'smooth' });
