@@ -218,12 +218,11 @@ export function TokyoCityHighlights() {
     'Gratuities (optional but appreciated)'
   ];
 
- const handleVehicleSelect = (vehicleId) => {
+  const handleVehicleSelect = (vehicleId) => {
   setSelectedVehicle(vehicleId);
   setShowBookingModal(true);
   setBookingStep(1);
 };
-
 
   const handleVehicleChange = () => {
     setSelectedVehicle(null);
@@ -266,6 +265,7 @@ export function TokyoCityHighlights() {
   const toggleItinerary = (index) => {
   setExpandedItinerary(expandedItinerary === index ? null : index);
 };
+
 
   const selectedVehicleData = vehicles.find(v => v.id === selectedVehicle);
 

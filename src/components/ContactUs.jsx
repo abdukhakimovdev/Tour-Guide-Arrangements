@@ -17,31 +17,36 @@ export function ContactUs() {
     contactViaPhone: false
   });
 
+  const MyForm = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    agree: false,
+  });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleInputChange = (field, value) => {
-  setFormData(prev => ({ ...prev, [field]: value }));
-};
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
-const handleSubmit = (e) => {
-  e.preventDefault();
-  console.log('Form submitted:', formData);
-  setIsSubmitted(true);
-
-  // Reset form after 3 seconds
-  setTimeout(() => {
-    setIsSubmitted(false);
-    setFormData({
-      fullName: '',
-      email: '',
-      phoneNumber: '',
-      subject: '',
-      message: '',
-      contactViaPhone: false
-    });
-  }, 3000);
-};
-
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    setIsSubmitted(true);
+  };
+    // Reset form after 3 seconds
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({
+        fullName: '',
+        email: '',
+        phoneNumber: '',
+        subject: '',
+        message: '',
+        contactViaPhone: false
+      });
+    }, 3000);
+  };
 
   if (isSubmitted) {
     return (
@@ -276,7 +281,7 @@ const handleSubmit = (e) => {
                     <Checkbox
                       id="contactPhone"
                       checked={formData.contactViaPhone}
-                      onCheckedChange={(checked) => handleInputChange('contactViaPhone', checked)}
+                       onChange={(e) => handleInputChange("contactViaPhone", e.target.checked)}
                       className="luxury-checkbox"
                     />
                     <label htmlFor="contactPhone" className="text-nippon-black font-sans text-luxury-lg">

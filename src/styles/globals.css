@@ -123,7 +123,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-secondary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -621,6 +621,10 @@
   
   .section-padding-sm {
     padding: 3rem 0;
+  }
+  
+  .section-padding-compact {
+    padding: 2.5rem 0;
   }
   
   .content-padding {
@@ -1265,6 +1269,11 @@
   
   h3 {
     font-size: var(--text-2xl) !important;
+  }
+
+  /* Mobile compact padding adjustments */
+  .section-padding-compact {
+    padding: 1.5rem 0;
   }
 }
 

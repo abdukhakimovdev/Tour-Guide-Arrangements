@@ -1,5 +1,4 @@
 import * as React from "react";
-
 import { cn } from "./utils";
 
 function Card({ className, ...props }) {
@@ -30,7 +29,11 @@ function CardHeader({ className, ...props }) {
 
 function CardTitle({ className, ...props }) {
   return (
-    <h4 data-slot="card-title" className={cn("leading-none", className)} {...props} />
+    <h4
+      data-slot="card-title"
+      className={cn("leading-none", className)}
+      {...props}
+    />
   );
 }
 

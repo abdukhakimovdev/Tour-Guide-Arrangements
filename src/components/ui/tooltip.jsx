@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
+
 import { cn } from "./utils";
 
-export function TooltipProvider({ delayDuration = 0, ...props }) {
+function TooltipProvider({ delayDuration = 0, ...props }) {
   return (
     <TooltipPrimitive.Provider
       data-slot="tooltip-provider"
@@ -14,7 +15,7 @@ export function TooltipProvider({ delayDuration = 0, ...props }) {
   );
 }
 
-export function Tooltip({ ...props }) {
+function Tooltip(props) {
   return (
     <TooltipProvider>
       <TooltipPrimitive.Root data-slot="tooltip" {...props} />
@@ -22,11 +23,16 @@ export function Tooltip({ ...props }) {
   );
 }
 
-export function TooltipTrigger({ ...props }) {
+function TooltipTrigger(props) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
-export function TooltipContent({ className, sideOffset = 0, children, ...props }) {
+function TooltipContent({
+  className,
+  sideOffset = 0,
+  children,
+  ...props
+}) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
@@ -44,3 +50,5 @@ export function TooltipContent({ className, sideOffset = 0, children, ...props }
     </TooltipPrimitive.Portal>
   );
 }
+
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };

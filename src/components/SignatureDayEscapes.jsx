@@ -77,13 +77,11 @@ export function SignatureDayEscapes() {
     }
   ];
 
+  const TourScroll = () => {
   const handleTourInquiry = (tourId) => {
-  // Hozircha faqat scroll qiladi (keyinchalik tour sahifasiga yo'naltirish qo'shish mumkin)
-  const element = document.getElementById('concierge-cta');
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
-  }
-};
+    // Kelajakda individual tur sahifasiga navigatsiya qilinadi
+    document.getElementById('concierge-cta')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const scrollToTours = () => {
     document.getElementById('tour-grid')?.scrollIntoView({ behavior: 'smooth' });
@@ -396,4 +394,5 @@ export function SignatureDayEscapes() {
       </section>
     </div>
   );
+}
 }

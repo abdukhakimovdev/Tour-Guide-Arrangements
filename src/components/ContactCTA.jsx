@@ -30,24 +30,21 @@ export function ContactCTA() {
     }
   ];
 
-const handleContactMethod = (method) => {
-  if (method === "Begin Your Journey") {
-    // Real implementatsiyada bu booking widget ochadi
-    window.open(
-      'mailto:concierge@nipponimperial.com?subject=Journey Consultation Request',
-      '_blank'
-    );
-  } else if (method === "Written Inquiries") {
-    window.open(
-      'mailto:concierge@nipponimperial.com?subject=Detailed Planning Request',
-      '_blank'
-    );
-  } else if (method === "Immediate Response") {
-    window.open('tel:+81-3-1234-5678', '_self');
-  }
-};
-
-
+  const handleContactMethod = (method) => {
+    if (method === "Begin Your Journey") {
+      window.open(
+        "mailto:concierge@nipponimperial.com?subject=Journey Consultation Request",
+        "_blank"
+      );
+    } else if (method === "Written Inquiries") {
+      window.open(
+        "mailto:concierge@nipponimperial.com?subject=Detailed Planning Request",
+        "_blank"
+      );
+    } else if (method === "Immediate Response") {
+      window.open("tel:+81-3-1234-5678", "_self");
+    }
+  };
 
   return (
     <section id="contact" className="relative bg-nippon-black overflow-hidden">

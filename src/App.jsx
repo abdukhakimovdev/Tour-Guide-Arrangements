@@ -1,18 +1,16 @@
-// App.jsx
-
-import React from "react";
-import { SmoothScroll } from "./components/SmoothScroll";
-import { ScrollReveal } from "./components/ScrollReveal";
-import { MtFujiEscape } from "./components/MtFujiEscape";
-import { Footer } from "./components/Footer";
+import React from 'react';
+import { SmoothScroll } from './components/SmoothScroll';
+import { ScrollReveal } from './components/ScrollReveal';
+import {SignatureMultiDayTours} from './components/SignatureMultiDayTours';
+import { Footer } from './components/Footer';
 
 export default function App() {
   return (
     <SmoothScroll>
       <ScrollReveal>
         <div className="relative">
-          {/* Mt. Fuji Escape - Individual Tour Page */}
-          <MtFujiEscape />
+          {/* Signature Multi-Day Tours Page */}
+          <SignatureMultiDayTours />
 
           {/* Footer */}
           <Footer />

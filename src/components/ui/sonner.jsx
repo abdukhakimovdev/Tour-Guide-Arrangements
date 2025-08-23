@@ -1,8 +1,9 @@
-import React from "react";
+"use client";
+
 import { useTheme } from "next-themes";
 import { Toaster as Sonner } from "sonner";
 
-function Toaster(props) {
+const Toaster = ({ ...props }) => {
   const { theme = "system" } = useTheme();
 
   return (
@@ -17,6 +18,6 @@ function Toaster(props) {
       {...props}
     />
   );
-}
+};
 
-export default Toaster;
+export { Toaster };
