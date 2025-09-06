@@ -1,11 +1,15 @@
 import * as React from "react";
+
 import { cn } from "./utils";
 
 function Card({ className, ...props }) {
   return (
     <div
       data-slot="card"
-      className={cn("bg-card text-card-foreground flex flex-col gap-6 rounded-xl border", className)}
+      className={cn(
+        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border",
+        className
+      )}
       {...props}
     />
   );
@@ -48,7 +52,10 @@ function CardAction({ className, ...props }) {
   return (
     <div
       data-slot="card-action"
-      className={cn("col-start-2 row-span-2 row-start-1 self-start justify-self-end", className)}
+      className={cn(
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        className
+      )}
       {...props}
     />
   );
@@ -68,7 +75,10 @@ function CardFooter({ className, ...props }) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center px-6 pb-6 [.border-t]:pt-6", className)}
+      className={cn(
+        "flex items-center px-6 pb-6 [.border-t]:pt-6",
+        className
+      )}
       {...props}
     />
   );

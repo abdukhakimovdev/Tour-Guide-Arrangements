@@ -1,45 +1,58 @@
-import { useState } from 'react';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Checkbox } from './ui/checkbox';
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, Send } from 'lucide-react';
-import { Footer } from './Footer';
+import { useState } from "react";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Textarea } from "./ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { Checkbox } from "./ui/checkbox";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Twitter,
+  Send,
+} from "lucide-react";
+import { Footer } from "./Footer";
 
 export function ContactUs() {
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phoneNumber: '',
-    subject: '',
-    message: '',
-    contactViaPhone: false
+    fullName: "",
+    email: "",
+    phoneNumber: "",
+    subject: "",
+    message: "",
+    contactViaPhone: false,
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleInputChange = (field, value) => {
-  setFormData(prev => ({ ...prev, [field]: value }));
-};
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
-const handleSubmit = (e) => {
-  e.preventDefault();
-  console.log('Form submitted:', formData);
-  setIsSubmitted(true);
-};
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    setIsSubmitted(true);
 
-    
     // Reset form after 3 seconds
     setTimeout(() => {
       setIsSubmitted(false);
       setFormData({
-        fullName: '',
-        email: '',
-        phoneNumber: '',
-        subject: '',
-        message: '',
-        contactViaPhone: false
+        fullName: "",
+        email: "",
+        phoneNumber: "",
+        subject: "",
+        message: "",
+        contactViaPhone: false,
       });
     }, 3000);
   };
@@ -278,7 +291,6 @@ const handleSubmit = (e) => {
                       id="contactPhone"
                       checked={formData.contactViaPhone}
                      onCheckedChange={(checked) => handleInputChange('contactViaPhone', checked)}
-
                       className="luxury-checkbox"
                     />
                     <label htmlFor="contactPhone" className="text-nippon-black font-sans text-luxury-lg">
@@ -323,3 +335,4 @@ const handleSubmit = (e) => {
       </div>
     </div>
   );
+}

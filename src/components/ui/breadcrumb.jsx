@@ -1,10 +1,9 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
-
 import { cn } from "./utils";
 
-function Breadcrumb({ ...props }) {
+function Breadcrumb(props) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
 }
 
@@ -33,7 +32,6 @@ function BreadcrumbItem({ className, ...props }) {
 
 function BreadcrumbLink({ asChild, className, ...props }) {
   const Comp = asChild ? Slot : "a";
-
   return (
     <Comp
       data-slot="breadcrumb-link"

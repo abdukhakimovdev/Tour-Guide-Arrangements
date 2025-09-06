@@ -1,6 +1,8 @@
+import React from 'react';
 import { SmoothScroll } from './components/SmoothScroll';
 import { ScrollReveal } from './components/ScrollReveal';
-import { KamakuraHeritageTrip } from './components/KamakuraHeritageTrip';
+import { PrivateTourGuide } from './components/PrivateTourGuide';
+import { VideoTest } from './components/VideoTest';
 import { Footer } from './components/Footer';
 
 export default function App() {
@@ -8,8 +10,8 @@ export default function App() {
     <SmoothScroll>
       <ScrollReveal>
         <div className="relative">
-          {/* Kamakura Heritage Trip - Individual Tour Page */}
-          <KamakuraHeritageTrip />
+          {/* Private Tour Guide Subpage - Third of 7 Concierge Service Pages */}
+          <PrivateTourGuide />
           
           {/* Footer */}
           <Footer />
